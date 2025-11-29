@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - TrainCrowd Kerala</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --secondary: #34a853;
+            --warning: #fbbc05;
+            --danger: #ea4335;
+            --light: #f8f9fa;
+            --dark: #202124;
+            --gray: #5f6368;
+            --light-gray: #dadce0;
+        }
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+       
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+       
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+       
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+       
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+       
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+       
+        .logo-icon {
+            color: var(--primary);
+            font-size: 24px;
+        }
+       
+        .logo h1 {
+            font-size: 22px;
+            color: var(--dark);
+        }
+       
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+       
+        nav a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+       
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+       
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+       
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+       
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+       
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+       
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+       
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 15px 0;
+            background-color: white;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+       
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+       
+        .breadcrumb span {
+            color: var(--gray);
+        }
+       
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+       
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+       
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+       
+        /* Section Styles */
+        .section {
+            margin-bottom: 80px;
+        }
+       
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+       
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+       
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+       
+        /* How It Works Steps */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+       
+        .step {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+       
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+       
+        .step-content {
+            flex: 1;
+        }
+       
+        .step-content h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+       
+        .step-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+       
+        .step-image {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 15px;
+        }
+       
+        .step-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+       
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+       
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+       
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+       
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+       
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+       
+        .feature-card p {
+            color: var(--gray);
+        }
+       
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+       
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+       
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+       
+        .faq-question:hover {
+            background-color: #f8f9fa;
+        }
+       
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+       
+        .faq-answer.active {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+       
+        .faq-toggle {
+            font-size: 20px;
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+       
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+       
+        /* Benefits Section */
+        .benefits-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+       
+        .benefit-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+       
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+       
+        .benefit-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+       
+        .benefit-card p {
+            color: var(--gray);
+        }
+       
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 8px;
+        }
+       
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+       
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+       
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 80px;
+        }
+       
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+       
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+       
+        .footer-column ul {
+            list-style: none;
+        }
+       
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+       
+        .footer-column a {
+            color: #bdc1c6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+       
+        .footer-column a:hover {
+            color: white;
+        }
+       
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #3c4043;
+            color: #9aa0a6;
+            font-size: 14px;
+        }
+       
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+           
+            nav ul {
+                gap: 15px;
+            }
+           
+            .hero h2 {
+                font-size: 2rem;
+            }
+           
+            .hero p {
+                font-size: 1rem;
+            }
+           
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+           
+            .step-number {
+                align-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon">🚆</span>
+                <h1>TrainCrowd Kerala</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" class="active">How It Works</a></li>
+                    <li><a href="#">Trains</a></li>
+                    <li><a href="LEADERBOARD.HTML">Leaderboard</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">Login</button>
+                <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb container">
+        <a href="index.html">Home</a> > <span>How It Works</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>How Rushtrack Kerala Works</h2>
+            <p>Our innovative platform uses real-time data and community reporting to help you make informed decisions about your train journeys in Kerala.</p>
+            <button class="btn btn-primary" id="heroSignupBtn">Get Started</button>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Simple Steps to Smarter Travel</h2>
+                <p>Follow these easy steps to use TrainCrowd Kerala effectively</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Create Your Account</h3>
+                        <p>Sign up for a free account to access all features of TrainCrowd Kerala. Your account allows you to report crowd levels, save your favorite routes, and contribute to the community.</p>
+                        <p>We value your privacy and only collect essential information to enhance your experience.</p>
+                        <div class="step-image">
+                            <!-- Placeholder for step image -->
+                            <div style="background: #e8f0fe; height: 200px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: bold;">
+                                Sign Up Screen Illustration
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Plan Your Journey</h3>
+                        <p>Use our journey planner to find trains between your departure and destination stations. Our system shows you all available Kerala trains on your route with current crowd information.</p>
+                        <p>You can filter by time, train type, and crowd level to find the perfect journey for your needs.</p>
+                        <div class="step-image">
+                            <!-- Placeholder for step image -->
+                            <div style="background: #e6f4ea; height: 200px; display: flex; align-items: center; justify-content: center; color: var(--secondary); font-weight: bold;">
+                                Journey Planner Illustration
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Check Real-Time Crowd Levels</h3>
+                        <p>Before boarding, check the current crowd levels for your selected train. Our color-coded system makes it easy to understand at a glance:</p>
+                        <ul style="margin-left: 20px; margin-bottom: 15px;">
+                            <li><span style="color: var(--secondary); font-weight: bold;">Green (Low)</span> - Plenty of seats available</li>
+                            <li><span style="color: var(--warning); font-weight: bold;">Yellow (Medium)</span> - Some standing passengers</li>
+                            <li><span style="color: var(--danger); font-weight: bold;">Red (High)</span> - Very crowded, standing only</li>
+                        </ul>
+                        <p>Data is updated continuously based on reports from verified users on the train.</p>
+                        <div class="step-image">
+                            <!-- Placeholder for step image -->
+                            <div style="background: #fce8e6; height: 200px; display: flex; align-items: center; justify-content: center; color: var(--danger); font-weight: bold;">
+                                Crowd Level Display Illustration
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Report Crowd Levels (When Onboard)</h3>
+                        <p>Help fellow travelers by reporting crowd levels when you're on a train. Our GPS verification ensures that only users actually on the train can submit reports, maintaining data accuracy.</p>
+                        <p>Simply select your train, choose the crowd level in your coach, and verify your location. Your report will instantly help others planning their journey.</p>
+                        <div class="step-image">
+                            <!-- Placeholder for step image -->
+                            <div style="background: #fff8e1; height: 200px; display: flex; align-items: center; justify-content: center; color: var(--warning); font-weight: bold;">
+                                Crowd Reporting Illustration
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Earn Rewards & Recognition</h3>
+                        <p>As you contribute more reports, you'll earn points and climb our leaderboard. Top contributors receive special badges and recognition in the TrainCrowd Kerala community.</p>
+                        <p>Your contributions make Kerala's railway system more transparent and comfortable for everyone.</p>
+                        <div class="step-image">
+                            <!-- Placeholder for step image -->
+                            <div style="background: #f3e5f5; height: 200px; display: flex; align-items: center; justify-content: center; color: #7b1fa2; font-weight: bold;">
+                                Leaderboard Illustration
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Features</h2>
+                <p>What makes TrainCrowd Kerala unique and effective</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>GPS Verification</h3>
+                    <p>We verify that users are actually on Kerala trains before accepting crowd reports to ensure data accuracy and reliability.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Community-Driven Data</h3>
+                    <p>Real crowd information comes directly from passengers on trains, providing authentic and up-to-date insights.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Live Updates</h3>
+                    <p>Get real-time crowd information for Kerala trains on your route before you start your journey.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚂</div>
+                    <h3>Comprehensive Train Coverage</h3>
+                    <p>Our system covers all major Kerala train routes, from long-distance expresses to local passenger trains.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Rewards System</h3>
+                    <p>Earn points and recognition for contributing crowd reports, creating incentives for accurate data sharing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy Focused</h3>
+                    <p>We prioritize your privacy and only collect necessary location data when you're actively reporting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Benefits of Using TrainCrowd Kerala</h2>
+                <p>How our platform improves your train travel experience</p>
+            </div>
+            
+            <div class="benefits-container">
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Save Time</h3>
+                    <p>Avoid crowded trains and reduce waiting time by choosing less busy coaches or alternative trains.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💺</div>
+                    <h3>Find Seats</h3>
+                    <p>Increase your chances of finding a seat by selecting trains with lower crowd levels.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">😌</div>
+                    <h3>Travel Comfortably</h3>
+                    <p>Make your journey more pleasant by avoiding overcrowded and uncomfortable coaches.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Family-Friendly</h3>
+                    <p>Plan better journeys for families, elderly passengers, and those with special needs.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Community Contribution</h3>
+                    <p>Help fellow travelers by sharing real-time information about your train's conditions.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Data-Driven Decisions</h3>
+                    <p>Make informed choices based on actual crowd data rather than guesswork.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about TrainCrowd Kerala</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How accurate is the crowd information?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our crowd information is highly accurate as it comes directly from verified passengers on the trains. We use GPS verification to ensure that only users actually on the train can submit reports. Additionally, we aggregate multiple reports to provide a reliable crowd level assessment.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is my location data safe?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we take your privacy seriously. We only access your location when you're actively reporting crowd levels, and we don't store precise location data long-term. Your location is used solely for verifying that you're on the train you're reporting about.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How often is the crowd data updated?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Crowd data is updated in real-time as users submit reports. During peak hours, popular routes may have updates every few minutes. For less busy routes, updates might be less frequent, but we always show the timestamp of the last report.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I use TrainCrowd Kerala without creating an account?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can view crowd information without an account, but to report crowd levels or access advanced features like saving routes, you'll need to create a free account. Registration is quick and only requires basic information.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What trains are covered by TrainCrowd Kerala?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We currently cover all major train routes operating within Kerala, including Express trains, Passenger trains, MEMU services, and more. Our database is regularly updated to include new services and route changes.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How does the rewards system work?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You earn points for each verified crowd report you submit. These points contribute to your position on our leaderboard. Top contributors receive special badges and recognition. We're also working on additional rewards for our most active users.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2>Ready to Transform Your Train Travel?</h2>
+                <p>Join thousands of commuters who are already using TrainCrowd Kerala to make smarter travel decisions.</p>
+                <button class="btn btn-primary" style="background: white; color: var(--primary);">Sign Up Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TrainCrowd Kerala</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#">Web App</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="LEADERBOARD.HTML">Leaderboard</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TrainCrowd Kerala. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const answer = faqItem.querySelector('.faq-answer');
+                
+                // Close all other FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-answer').classList.remove('active');
+                    }
+                });
+                
+                // Toggle current FAQ item
+                faqItem.classList.toggle('active');
+                answer.classList.toggle('active');
+            });
+        });
+
+        // Button functionality
+        document.getElementById('heroSignupBtn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+
+        document.getElementById('signupBtn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

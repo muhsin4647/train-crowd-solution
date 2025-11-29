@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Details - TrainCrowd Kerala</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --secondary: #34a853;
+            --warning: #fbbc05;
+            --danger: #ea4335;
+            --light: #f8f9fa;
+            --dark: #202124;
+            --gray: #5f6368;
+            --light-gray: #dadce0;
+        }
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+       
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+       
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+       
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+       
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+       
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+       
+        .logo-icon {
+            color: var(--primary);
+            font-size: 24px;
+        }
+       
+        .logo h1 {
+            font-size: 22px;
+            color: var(--dark);
+        }
+       
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+       
+        nav a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+       
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+       
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+       
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+       
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+       
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+       
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+       
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 15px 0;
+            background-color: white;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+       
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+       
+        .breadcrumb span {
+            color: var(--gray);
+        }
+       
+        /* Train Details */
+        .train-details {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+       
+        .train-info-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+       
+        .train-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+       
+        .train-name {
+            font-size: 24px;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+       
+        .train-number {
+            color: var(--gray);
+            font-size: 16px;
+        }
+       
+        .crowd-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+        }
+       
+        .crowd-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+       
+        .crowd-low {
+            background-color: var(--secondary);
+        }
+       
+        .crowd-medium {
+            background-color: var(--warning);
+        }
+       
+        .crowd-high {
+            background-color: var(--danger);
+        }
+       
+        .train-route {
+            margin-bottom: 25px;
+        }
+       
+        .train-route h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+       
+        .route-path {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+        }
+       
+        .route-stations {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+        }
+       
+        .station-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       
+        .station-item:last-child {
+            border-bottom: none;
+        }
+       
+        .station-name {
+            font-weight: 500;
+        }
+       
+        .station-time {
+            color: var(--gray);
+            font-size: 14px;
+        }
+       
+        .train-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+       
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+       
+        .stat-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+       
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+       
+        /* Map Section */
+        .map-section {
+            margin-bottom: 40px;
+        }
+       
+        .map-container {
+            height: 400px;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+       
+        /* Crowd History */
+        .crowd-history {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+       
+        .section-title {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+       
+        .crowd-history-chart {
+            height: 200px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-end;
+            padding: 10px;
+            gap: 5px;
+        }
+       
+        .crowd-bar {
+            flex: 1;
+            background-color: var(--primary);
+            border-radius: 4px 4px 0 0;
+            transition: height 0.3s;
+            position: relative;
+        }
+       
+        .crowd-bar-low {
+            background-color: var(--secondary);
+        }
+       
+        .crowd-bar-medium {
+            background-color: var(--warning);
+        }
+       
+        .crowd-bar-high {
+            background-color: var(--danger);
+        }
+       
+        .crowd-bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: var(--gray);
+        }
+       
+        .recent-reports {
+            margin-top: 30px;
+        }
+       
+        .report-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+       
+        .report-item:last-child {
+            border-bottom: none;
+        }
+       
+        .report-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+       
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+       
+        .report-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+       
+        .report-time {
+            color: var(--gray);
+            font-size: 14px;
+        }
+       
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+       
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+       
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+       
+        .footer-column ul {
+            list-style: none;
+        }
+       
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+       
+        .footer-column a {
+            color: #bdc1c6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+       
+        .footer-column a:hover {
+            color: white;
+        }
+       
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #3c4043;
+            color: #9aa0a6;
+            font-size: 14px;
+        }
+       
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+           
+            nav ul {
+                gap: 15px;
+            }
+           
+            .train-details {
+                grid-template-columns: 1fr;
+            }
+           
+            .train-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon">🚆</span>
+                <h1>TrainCrowd Kerala</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">How It Works</a></li>
+                    <li><a href="#">Trains</a></li>
+                    <li><a href="LEADERBOARD.HTML">Leaderboard</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">Login</button>
+                <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb container">
+        <a href="index.html">Home</a> > <a href="#">Trains</a> > <span id="breadcrumbTrainName">Train Details</span>
+    </div>
+
+    <!-- Train Details Section -->
+    <div class="container">
+        <div class="train-details">
+            <div class="train-info-card">
+                <div class="train-header">
+                    <div>
+                        <h1 class="train-name" id="trainName">Venad Express</h1>
+                        <p class="train-number" id="trainNumber">Train No: 16301/16302</p>
+                    </div>
+                    <div class="crowd-indicator">
+                        <span class="crowd-dot" id="crowdDot"></span>
+                        <span id="crowdText">Medium Crowd</span>
+                    </div>
+                </div>
+                
+                <div class="train-route">
+                    <h3>Route Information</h3>
+                    <div class="route-path" id="routePath">
+                        <span id="routeFrom">Thiruvananthapuram</span> 
+                        <span style="margin: 0 10px;">→</span> 
+                        <span id="routeTo">Kasaragod</span>
+                    </div>
+                    <ul class="route-stations" id="routeStations">
+                        <!-- Stations will be populated by JavaScript -->
+                    </ul>
+                </div>
+                
+                <div class="train-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalVotes">24</div>
+                        <div class="stat-label">Total Reports</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="lastUpdated">15 min</div>
+                        <div class="stat-label">Last Updated</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="reliabilityScore">87%</div>
+                        <div class="stat-label">Reliability Score</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="train-info-card">
+                <h3>Quick Actions</h3>
+                <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 15px;">
+                    <button class="btn btn-primary" id="reportCrowdBtn">Report Crowd Level</button>
+                    <button class="btn btn-outline" id="planJourneyBtn">Plan Journey</button>
+                    <button class="btn btn-outline" id="shareTrainBtn">Share This Train</button>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3>Crowd Distribution</h3>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Low</span>
+                            <span id="lowPercent">42%</span>
+                        </div>
+                        <div style="height: 8px; background-color: #f1f3f4; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 42%; background-color: var(--secondary);"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Medium</span>
+                            <span id="mediumPercent">35%</span>
+                        </div>
+                        <div style="height: 8px; background-color: #f1f3f4; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 35%; background-color: var(--warning);"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>High</span>
+                            <span id="highPercent">23%</span>
+                        </div>
+                        <div style="height: 8px; background-color: #f1f3f4; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 23%; background-color: var(--danger);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Map Section -->
+        <div class="map-section">
+            <h2 class="section-title">Train Route Map</h2>
+            <div class="map-container" id="trainRouteMap"></div>
+        </div>
+        
+        <!-- Crowd History -->
+        <div class="crowd-history">
+            <h2 class="section-title">Crowd Level History</h2>
+            <div class="crowd-history-chart" id="crowdHistoryChart">
+                <!-- Chart bars will be populated by JavaScript -->
+            </div>
+            
+            <div class="recent-reports">
+                <h3>Recent Reports</h3>
+                <div id="recentReports">
+                    <!-- Recent reports will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TrainCrowd Kerala</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#">Web App</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="LEADERBOARD.HTML">Leaderboard</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TrainCrowd Kerala. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // Get train ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const trainId = urlParams.get('id') || '1';
+        
+        // Kerala Train Routes Data (same as in main page)
+        const keralaTrainRoutes = [
+            {
+                id: 1,
+                name: "Venad Express",
+                number: "16301/16302",
+                route: "Thiruvananthapuram - Kollam - Kottayam - Ernakulam - Thrissur - Shoranur - Kozhikode - Kannur - Kasaragod",
+                coordinates: [
+                    {lat: 8.5241, lng: 76.9366, station: "Thiruvananthapuram"},
+                    {lat: 8.8932, lng: 76.6141, station: "Kollam"},
+                    {lat: 9.5916, lng: 76.5222, station: "Kottayam"},
+                    {lat: 9.9312, lng: 76.2673, station: "Ernakulam"},
+                    {lat: 10.5276, lng: 76.2144, station: "Thrissur"},
+                    {lat: 10.7675, lng: 76.2816, station: "Shoranur"},
+                    {lat: 11.2588, lng: 75.7804, station: "Kozhikode"},
+                    {lat: 11.8745, lng: 75.3704, station: "Kannur"},
+                    {lat: 12.4996, lng: 74.9869, station: "Kasaragod"}
+                ]
+            },
+            {
+                id: 2,
+                name: "Malabar Express",
+                number: "16629/16630",
+                route: "Mangalore - Kasaragod - Kannur - Kozhikode - Shoranur - Thrissur - Ernakulam - Kottayam - Kollam - Thiruvananthapuram",
+                coordinates: [
+                    {lat: 12.9141, lng: 74.8560, station: "Mangalore"},
+                    {lat: 12.4996, lng: 74.9869, station: "Kasaragod"},
+                    {lat: 11.8745, lng: 75.3704, station: "Kannur"},
+                    {lat: 11.2588, lng: 75.7804, station: "Kozhikode"},
+                    {lat: 10.7675, lng: 76.2816, station: "Shoranur"},
+                    {lat: 10.5276, lng: 76.2144, station: "Thrissur"},
+                    {lat: 9.9312, lng: 76.2673, station: "Ernakulam"},
+                    {lat: 9.5916, lng: 76.5222, station: "Kottayam"},
+                    {lat: 8.8932, lng: 76.6141, station: "Kollam"},
+                    {lat: 8.5241, lng: 76.9366, station: "Thiruvananthapuram"}
+                ]
+            },
+            {
+                id: 3,
+                name: "Jan Shatabdi Express",
+                number: "12075/12076",
+                route: "Kozhikode - Shoranur - Thrissur - Ernakulam - Kottayam - Kollam - Thiruvananthapuram",
+                coordinates: [
+                    {lat: 11.2588, lng: 75.7804, station: "Kozhikode"},
+                    {lat: 10.7675, lng: 76.2816, station: "Shoranur"},
+                    {lat: 10.5276, lng: 76.2144, station: "Thrissur"},
+                    {lat: 9.9312, lng: 76.2673, station: "Ernakulam"},
+                    {lat: 9.5916, lng: 76.5222, station: "Kottayam"},
+                    {lat: 8.8932, lng: 76.6141, station: "Kollam"},
+                    {lat: 8.5241, lng: 76.9366, station: "Thiruvananthapuram"}
+                ]
+            },
+            {
+                id: 4,
+                name: "Maveli Express",
+                number: "16603/16604",
+                route: "Mangalore - Kasaragod - Kannur - Kozhikode - Shoranur - Thrissur - Ernakulam - Alappuzha - Kollam - Thiruvananthapuram",
+                coordinates: [
+                    {lat: 12.9141, lng: 74.8560, station: "Mangalore"},
+                    {lat: 12.4996, lng: 74.9869, station: "Kasaragod"},
+                    {lat: 11.8745, lng: 75.3704, station: "Kannur"},
+                    {lat: 11.2588, lng: 75.7804, station: "Kozhikode"},
+                    {lat: 10.7675, lng: 76.2816, station: "Shoranur"},
+                    {lat: 10.5276, lng: 76.2144, station: "Thrissur"},
+                    {lat: 9.9312, lng: 76.2673, station: "Ernakulam"},
+                    {lat: 9.4900, lng: 76.3264, station: "Alappuzha"},
+                    {lat: 8.8932, lng: 76.6141, station: "Kollam"},
+                    {lat: 8.5241, lng: 76.9366, station: "Thiruvananthapuram"}
+                ]
+            },
+            {
+                id: 5,
+                name: "Parasuram Express",
+                number: "16341/16342",
+                route: "Mangalore - Kasaragod - Kannur - Kozhikode - Shoranur - Thrissur - Ernakulam - Kottayam - Kollam - Thiruvananthapuram - Nagercoil",
+                coordinates: [
+                    {lat: 12.9141, lng: 74.8560, station: "Mangalore"},
+                    {lat: 12.4996, lng: 74.9869, station: "Kasaragod"},
+                    {lat: 11.8745, lng: 75.3704, station: "Kannur"},
+                    {lat: 11.2588, lng: 75.7804, station: "Kozhikode"},
+                    {lat: 10.7675, lng: 76.2816, station: "Shoranur"},
+                    {lat: 10.5276, lng: 76.2144, station: "Thrissur"},
+                    {lat: 9.9312, lng: 76.2673, station: "Ernakulam"},
+                    {lat: 9.5916, lng: 76.5222, station: "Kottayam"},
+                    {lat: 8.8932, lng: 76.6141, station: "Kollam"},
+                    {lat: 8.5241, lng: 76.9366, station: "Thiruvananthapuram"},
+                    {lat: 8.1704, lng: 77.4320, station: "Nagercoil"}
+                ]
+            },
+            {
+                id: 6,
+                name: "Alappuzha-Ernakulam Fast Passenger",
+                number: "56321/56322",
+                route: "Alappuzha - Cherthala - Ernakulam",
+                coordinates: [
+                    {lat: 9.4900, lng: 76.3264, station: "Alappuzha"},
+                    {lat: 9.6844, lng: 76.3361, station: "Cherthala"},
+                    {lat: 9.9312, lng: 76.2673, station: "Ernakulam"}
+                ]
+            },
+            {
+                id: 7,
+                name: "Alappuzha-Ernakulam MEMU",
+                number: "66301/66302",
+                route: "Alappuzha - Mararikulam - Ernakulam",
+                coordinates: [
+                    {lat: 9.4900, lng: 76.3264, station: "Alappuzha"},
+                    {lat: 9.6289, lng: 76.3183, station: "Mararikulam"},
+                    {lat: 9.9312, lng: 76.2673, station: "Ernakulam"}
+                ]
+            },
+            {
+                id: 8,
+                name: "Alappuzha-Ernakulam Express",
+                number: "16351/16352",
+                route: "Alappuzha - Ernakulam",
+                coordinates: [
+                    {lat: 9.4900, lng: 76.3264, station: "Alappuzha"},
+                    {lat: 9.9312, lng: 76.2673, station: "Ernakulam"}
+                ]
+            }
+        ];
+
+        // Extended crowd data structure with votes
+        const trainCrowdData = JSON.parse(localStorage.getItem('trainCrowdData')) || {
+            "16301": {
+                votes: [
+                    { level: "medium", userId: "user1", timestamp: "2023-10-05T10:30:00" },
+                    { level: "low", userId: "user2", timestamp: "2023-10-05T11:15:00" },
+                    { level: "medium", userId: "user3", timestamp: "2023-10-05T12:45:00" },
+                    { level: "high", userId: "user4", timestamp: "2023-10-05T14:20:00" },
+                    { level: "low", userId: "user5", timestamp: "2023-10-05T15:30:00" }
+                ],
+                lastUpdated: "2023-10-05T15:30:00"
+            },
+            "16302": {
+                votes: [
+                    { level: "low", userId: "user2", timestamp: "2023-10-05T11:15:00" }
+                ],
+                lastUpdated: "2023-10-05T11:15:00"
+            },
+            "16629": {
+                votes: [
+                    { level: "high", userId: "user3", timestamp: "2023-10-05T09:45:00" }
+                ],
+                lastUpdated: "2023-10-05T09:45:00"
+            },
+            "16630": {
+                votes: [
+                    { level: "medium", userId: "user4", timestamp: "2023-10-05T10:20:00" }
+                ],
+                lastUpdated: "2023-10-05T10:20:00"
+            },
+            "12075": {
+                votes: [
+                    { level: "low", userId: "user5", timestamp: "2023-10-05T08:50:00" }
+                ],
+                lastUpdated: "2023-10-05T08:50:00"
+            },
+            "12076": {
+                votes: [
+                    { level: "high", userId: "user6", timestamp: "2023-10-05T11:05:00" }
+                ],
+                lastUpdated: "2023-10-05T11:05:00"
+            },
+            "16603": {
+                votes: [
+                    { level: "medium", userId: "user7", timestamp: "2023-10-05T10:10:00" }
+                ],
+                lastUpdated: "2023-10-05T10:10:00"
+            },
+            "16604": {
+                votes: [
+                    { level: "low", userId: "user8", timestamp: "2023-10-05T09:30:00" }
+                ],
+                lastUpdated: "2023-10-05T09:30:00"
+            },
+            "16341": {
+                votes: [
+                    { level: "high", userId: "user9", timestamp: "2023-10-05T10:45:00" }
+                ],
+                lastUpdated: "2023-10-05T10:45:00"
+            },
+            "16342": {
+                votes: [
+                    { level: "medium", userId: "user10", timestamp: "2023-10-05T11:25:00" }
+                ],
+                lastUpdated: "2023-10-05T11:25:00"
+            },
+            "56321": {
+                votes: [
+                    { level: "low", userId: "user11", timestamp: "2023-10-05T08:30:00" }
+                ],
+                lastUpdated: "2023-10-05T08:30:00"
+            },
+            "56322": {
+                votes: [
+                    { level: "medium", userId: "user12", timestamp: "2023-10-05T14:15:00" }
+                ],
+                lastUpdated: "2023-10-05T14:15:00"
+            },
+            "66301": {
+                votes: [
+                    { level: "high", userId: "user13", timestamp: "2023-10-05T09:45:00" }
+                ],
+                lastUpdated: "2023-10-05T09:45:00"
+            },
+            "66302": {
+                votes: [
+                    { level: "medium", userId: "user14", timestamp: "2023-10-05T16:20:00" }
+                ],
+                lastUpdated: "2023-10-05T16:20:00"
+            },
+            "16351": {
+                votes: [
+                    { level: "low", userId: "user15", timestamp: "2023-10-05T11:50:00" }
+                ],
+                lastUpdated: "2023-10-05T11:50:00"
+            },
+            "16352": {
+                votes: [
+                    { level: "high", userId: "user16", timestamp: "2023-10-05T18:05:00" }
+                ],
+                lastUpdated: "2023-10-05T18:05:00"
+            }
+        };
+
+        // DOM Elements
+        const trainName = document.getElementById('trainName');
+        const trainNumber = document.getElementById('trainNumber');
+        const breadcrumbTrainName = document.getElementById('breadcrumbTrainName');
+        const crowdDot = document.getElementById('crowdDot');
+        const crowdText = document.getElementById('crowdText');
+        const routePath = document.getElementById('routePath');
+        const routeFrom = document.getElementById('routeFrom');
+        const routeTo = document.getElementById('routeTo');
+        const routeStations = document.getElementById('routeStations');
+        const totalVotes = document.getElementById('totalVotes');
+        const lastUpdated = document.getElementById('lastUpdated');
+        const reliabilityScore = document.getElementById('reliabilityScore');
+        const lowPercent = document.getElementById('lowPercent');
+        const mediumPercent = document.getElementById('mediumPercent');
+        const highPercent = document.getElementById('highPercent');
+        const crowdHistoryChart = document.getElementById('crowdHistoryChart');
+        const recentReports = document.getElementById('recentReports');
+        const reportCrowdBtn = document.getElementById('reportCrowdBtn');
+        const planJourneyBtn = document.getElementById('planJourneyBtn');
+        const shareTrainBtn = document.getElementById('shareTrainBtn');
+
+        // Initialize the page
+        function initializePage() {
+            // Find the train by ID
+            const train = keralaTrainRoutes.find(t => t.id == trainId);
+            if (!train) {
+                // Redirect to trains list if train not found
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Update page content with train data
+            trainName.textContent = train.name;
+            trainNumber.textContent = `Train No: ${train.number}`;
+            breadcrumbTrainName.textContent = train.name;
+            
+            // Update route information
+            const stations = train.route.split(' - ');
+            routeFrom.textContent = stations[0];
+            routeTo.textContent = stations[stations.length - 1];
+            
+            // Populate stations list
+            routeStations.innerHTML = '';
+            train.coordinates.forEach((point, index) => {
+                const stationItem = document.createElement('li');
+                stationItem.className = 'station-item';
+                
+                // Calculate approximate time (just for demonstration)
+                const hours = 6 + Math.floor(index * 0.5);
+                const minutes = (index * 30) % 60;
+                const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+                
+                stationItem.innerHTML = `
+                    <span class="station-name">${point.station}</span>
+                    <span class="station-time">${timeString}</span>
+                `;
+                routeStations.appendChild(stationItem);
+            });
+            
+            // Get crowd data for this train
+            const trainNumberKey = train.number.split('/')[0];
+            const crowdData = trainCrowdData[trainNumberKey] || { votes: [], lastUpdated: new Date().toISOString() };
+            
+            // Calculate crowd level statistics
+            const lowCount = crowdData.votes.filter(vote => vote.level === 'low').length;
+            const mediumCount = crowdData.votes.filter(vote => vote.level === 'medium').length;
+            const highCount = crowdData.votes.filter(vote => vote.level === 'high').length;
+            const totalCount = crowdData.votes.length;
+            
+            // Update crowd indicator
+            const currentLevel = calculateCrowdLevel(crowdData.votes);
+            updateCrowdIndicator(currentLevel);
+            
+            // Update statistics
+            totalVotes.textContent = totalCount;
+            
+            // Calculate time since last update
+            const lastUpdateTime = new Date(crowdData.lastUpdated);
+            const now = new Date();
+            const diffMinutes = Math.floor((now - lastUpdateTime) / (1000 * 60));
+            lastUpdated.textContent = diffMinutes < 60 ? `${diffMinutes} min` : 
+                                    diffMinutes < 1440 ? `${Math.floor(diffMinutes / 60)} hr` : 
+                                    `${Math.floor(diffMinutes / 1440)} days`;
+            
+            // Calculate reliability score (for demo purposes)
+            const score = Math.min(100, Math.max(70, 100 - (totalCount > 0 ? 0 : 30)));
+            reliabilityScore.textContent = `${score}%`;
+            
+            // Update crowd distribution
+            if (totalCount > 0) {
+                lowPercent.textContent = `${Math.round((lowCount / totalCount) * 100)}%`;
+                mediumPercent.textContent = `${Math.round((mediumCount / totalCount) * 100)}%`;
+                highPercent.textContent = `${Math.round((highCount / totalCount) * 100)}%`;
+            } else {
+                lowPercent.textContent = '0%';
+                mediumPercent.textContent = '0%';
+                highPercent.textContent = '0%';
+            }
+            
+            // Initialize map
+            initializeMap(train);
+            
+            // Populate crowd history chart
+            populateCrowdHistoryChart(trainNumberKey);
+            
+            // Populate recent reports
+            populateRecentReports(crowdData.votes);
+        }
+        
+        // Calculate average crowd level from votes
+        function calculateCrowdLevel(votes) {
+            if (votes.length === 0) return 'unknown';
+           
+            // Convert votes to numerical values
+            const values = votes.map(vote => {
+                if (vote.level === 'low') return 1;
+                if (vote.level === 'medium') return 2;
+                if (vote.level === 'high') return 3;
+                return 0;
+            });
+           
+            // Calculate average
+            const sum = values.reduce((a, b) => a + b, 0);
+            const average = sum / values.length;
+           
+            // Convert back to level
+            if (average < 1.5) return 'low';
+            if (average < 2.5) return 'medium';
+            return 'high';
+        }
+        
+        // Update crowd indicator
+        function updateCrowdIndicator(level) {
+            crowdDot.className = 'crowd-dot';
+            
+            if (level === 'low') {
+                crowdDot.classList.add('crowd-low');
+                crowdText.textContent = 'Low Crowd';
+                crowdText.style.color = 'var(--secondary)';
+            } else if (level === 'medium') {
+                crowdDot.classList.add('crowd-medium');
+                crowdText.textContent = 'Medium Crowd';
+                crowdText.style.color = 'var(--warning)';
+            } else if (level === 'high') {
+                crowdDot.classList.add('crowd-high');
+                crowdText.textContent = 'High Crowd';
+                crowdText.style.color = 'var(--danger)';
+            } else {
+                crowdText.textContent = 'No Data';
+                crowdText.style.color = 'var(--gray)';
+            }
+        }
+        
+        // Initialize Leaflet map
+        function initializeMap(train) {
+            // Set the initial view to Kerala
+            const map = L.map('trainRouteMap').setView([10.1632, 76.6413], 8);
+           
+            // Add OpenStreetMap tiles
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+           
+            // Extract coordinates for the polyline
+            const routeCoordinates = train.coordinates.map(point => [point.lat, point.lng]);
+           
+            // Create a polyline for the train route
+            const trainRouteLayer = L.polyline(routeCoordinates, {
+                color: 'var(--primary)',
+                weight: 5,
+                opacity: 0.7
+            }).addTo(map);
+           
+            // Add markers for each station
+            train.coordinates.forEach(point => {
+                L.marker([point.lat, point.lng])
+                    .addTo(map)
+                    .bindPopup(`<b>${point.station}</b><br>${train.name}`);
+            });
+           
+            // Fit map to show the entire route
+            map.fitBounds(trainRouteLayer.getBounds(), { padding: [20, 20] });
+        }
+        
+        // Populate crowd history chart
+        function populateCrowdHistoryChart(trainNumberKey) {
+            // For demo purposes, generate some historical data
+            const crowdHistory = [
+                { time: '6:00', level: 'low' },
+                { time: '7:00', level: 'low' },
+                { time: '8:00', level: 'medium' },
+                { time: '9:00', level: 'high' },
+                { time: '10:00', level: 'high' },
+                { time: '11:00', level: 'medium' },
+                { time: '12:00', level: 'medium' },
+                { time: '13:00', level: 'low' },
+                { time: '14:00', level: 'low' },
+                { time: '15:00', level: 'low' },
+                { time: '16:00', level: 'medium' },
+                { time: '17:00', level: 'high' },
+                { time: '18:00', level: 'high' }
+            ];
+            
+            crowdHistoryChart.innerHTML = '';
+            
+            crowdHistory.forEach(item => {
+                const bar = document.createElement('div');
+                bar.className = 'crowd-bar';
+                
+                // Set height based on crowd level
+                if (item.level === 'low') {
+                    bar.classList.add('crowd-bar-low');
+                    bar.style.height = '30%';
+                } else if (item.level === 'medium') {
+                    bar.classList.add('crowd-bar-medium');
+                    bar.style.height = '60%';
+                } else if (item.level === 'high') {
+                    bar.classList.add('crowd-bar-high');
+                    bar.style.height = '90%';
+                }
+                
+                const label = document.createElement('div');
+                label.className = 'crowd-bar-label';
+                label.textContent = item.time;
+                
+                bar.appendChild(label);
+                crowdHistoryChart.appendChild(bar);
+            });
+        }
+        
+        // Populate recent reports
+        function populateRecentReports(votes) {
+            // Sort votes by timestamp (newest first)
+            const sortedVotes = [...votes].sort((a, b) => 
+                new Date(b.timestamp) - new Date(a.timestamp)
+            ).slice(0, 5); // Show only 5 most recent
+            
+            recentReports.innerHTML = '';
+            
+            if (sortedVotes.length === 0) {
+                recentReports.innerHTML = '<p style="text-align: center; color: var(--gray);">No reports yet</p>';
+                return;
+            }
+            
+            sortedVotes.forEach(vote => {
+                const reportItem = document.createElement('div');
+                reportItem.className = 'report-item';
+                
+                // Format timestamp
+                const reportTime = new Date(vote.timestamp);
+                const timeString = reportTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                // Get user initial for avatar
+                const userInitial = vote.userId.charAt(0).toUpperCase();
+                
+                // Get crowd level text and color
+                let levelText = '';
+                let levelColor = '';
+                
+                if (vote.level === 'low') {
+                    levelText = 'Low';
+                    levelColor = 'var(--secondary)';
+                } else if (vote.level === 'medium') {
+                    levelText = 'Medium';
+                    levelColor = 'var(--warning)';
+                } else if (vote.level === 'high') {
+                    levelText = 'High';
+                    levelColor = 'var(--danger)';
+                }
+                
+                reportItem.innerHTML = `
+                    <div class="report-user">
+                        <div class="user-avatar">${userInitial}</div>
+                        <div>
+                            <div>User ${vote.userId.substring(5)}</div>
+                            <div class="report-time">${timeString}</div>
+                        </div>
+                    </div>
+                    <div class="report-info">
+                        <span style="color: ${levelColor}">${levelText}</span>
+                    </div>
+                `;
+                
+                recentReports.appendChild(reportItem);
+            });
+        }
+        
+        // Event listeners for buttons
+        reportCrowdBtn.addEventListener('click', () => {
+            // Redirect to main page with reporting flow
+            window.location.href = 'index.html#dashboard';
+        });
+        
+        planJourneyBtn.addEventListener('click', () => {
+            // Redirect to main page with journey planner
+            window.location.href = 'index.html#dashboard';
+        });
+        
+        shareTrainBtn.addEventListener('click', () => {
+            // Copy train details to clipboard
+            const train = keralaTrainRoutes.find(t => t.id == trainId);
+            const shareText = `Check out ${train.name} (${train.number}) on TrainCrowd Kerala: ${window.location.href}`;
+            
+            navigator.clipboard.writeText(shareText)
+                .then(() => {
+                    alert('Train details copied to clipboard!');
+                })
+                .catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+        });
+        
+        // Initialize the page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>

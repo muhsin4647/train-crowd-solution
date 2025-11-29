@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Contributor Dashboard - Train Rush Finder</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for a nice aesthetic -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Custom palette inspired by train lines and navigation
+                        primary: '#1e3a8a', // Deep Blue
+                        secondary: '#059669', // Emerald Green for success
+                        background: '#f8fafc', // Light grey-blue background
+                    },
+                },
+            }
+        }
+    </script>
+    <!-- Load Lucide Icons for professional graphics -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Ensuring Inter font is the fallback */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom styles for the table for better mobile experience if needed */
+        @media (max-width: 640px) {
+            .leaderboard-table th, .leaderboard-table td {
+                padding: 10px 8px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen p-4 sm:p-8">
+
+    <div class="max-w-7xl mx-auto space-y-8">
+
+        <!-- Header and Title -->
+        <header class="text-center">
+            <h1 class="text-4xl font-extrabold text-primary mb-2">
+                <span class="inline-block align-middle mr-2" data-lucide="map"></span>
+                Kerala Contributor Dashboard - Train Rush Finder
+            </h1>
+            <p class="text-gray-600 text-lg">Ranking, accuracy, and primary focus locations for our top contributors in the Kerala region.</p>
+        </header>
+
+        <!-- Key Metrics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Card 1: Total Contributions -->
+            <div class="bg-white rounded-xl shadow-lg p-6 border-b-4 border-primary transition duration-300 hover:shadow-xl">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-primary/10 text-primary rounded-full">
+                        <i data-lucide="git-commit-horizontal" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-500">Total Contributions (Kerala)</p>
+                        <p class="text-3xl font-bold text-gray-900">7,105</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Avg Network Accuracy -->
+            <div class="bg-white rounded-xl shadow-lg p-6 border-b-4 border-secondary transition duration-300 hover:shadow-xl">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-secondary/10 text-secondary rounded-full">
+                        <i data-lucide="target" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-500">Avg. Network Accuracy</p>
+                        <p class="text-3xl font-bold text-gray-900">95.0%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Most Traveled Route (UPDATED TEXT) -->
+            <div class="bg-white rounded-xl shadow-lg p-6 border-b-4 border-yellow-500 transition duration-300 hover:shadow-xl">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-yellow-500/10 text-yellow-500 rounded-full">
+                        <i data-lucide="route" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-500">Most Focused Route Segment</p>
+                        <p class="text-2xl font-bold text-gray-900">Ernakulam -> Thrissur</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Leaderboard Section -->
+        <div class="bg-white rounded-xl shadow-2xl p-6 md:p-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6 border-b pb-3 flex items-center">
+                <i data-lucide="medal" class="w-6 h-6 text-primary mr-2"></i>
+                Top Kerala Contributors Leaderboard
+            </h2>
+
+            <!-- Top Contributor Highlight Card -->
+            <div class="bg-primary text-white rounded-lg p-6 mb-8 shadow-inner shadow-primary/50 flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <i data-lucide="crown" class="w-10 h-10 text-yellow-300 fill-yellow-300"></i>
+                    <div>
+                        <p class="text-sm font-light uppercase opacity-80">Current #1 Kerala Route Master</p>
+                        <h3 class="text-3xl font-bold">Aravind M.</h3>
+                    </div>
+                </div>
+                <div class="mt-4 md:mt-0 text-right">
+                    <p class="text-xl font-semibold">99.1% Accuracy</p>
+                    <p class="text-sm opacity-80">Focus: Ernakulam -> Thrissur</p>
+                </div>
+            </div>
+
+            <!-- Leaderboard Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-500 leaderboard-table">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-3 py-3">Rank</th>
+                            <th scope="col" class="px-3 py-3">Contributor</th>
+                            <th scope="col" class="px-3 py-3">Primary Route (Entry &rarr; Exit)</th> <!-- UPDATED COLUMN HEADER -->
+                            <th scope="col" class="px-3 py-3 text-center">Accuracy</th>
+                            <th scope="col" class="px-3 py-3 text-right">Contributions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data Rows (Updated with Route Format) -->
+                        <tr class="bg-white border-b hover:bg-yellow-50/50 transition duration-150">
+                            <th scope="row" class="px-3 py-4 font-extrabold text-lg text-primary">#1</th>
+                            <td class="px-3 py-4 font-semibold text-gray-900">Aravind M.</td>
+                            <td class="px-3 py-4 font-medium text-gray-700">Ernakulam Jn &rarr; Thrissur</td>
+                            <td class="px-3 py-4 text-center font-bold text-secondary">99.1%</td>
+                            <td class="px-3 py-4 text-right">2,550</td>
+                        </tr>
+                        <tr class="bg-white border-b hover:bg-gray-50">
+                            <th scope="row" class="px-3 py-4 font-medium text-gray-900">#2</th>
+                            <td class="px-3 py-4">Lakshmi P.</td>
+                            <td class="px-3 py-4 font-medium text-gray-700">Shoranur Jn &rarr; Kozhikode</td>
+                            <td class="px-3 py-4 text-center font-bold text-secondary">96.5%</td>
+                            <td class="px-3 py-4 text-right">1,890</td>
+                        </tr>
+                        <tr class="bg-white border-b hover:bg-gray-50">
+                            <th scope="row" class="px-3 py-4 font-medium text-gray-900">#3</th>
+                            <td class="px-3 py-4">Fahad K.</td>
+                            <td class="px-3 py-4 font-medium text-gray-700">Thiruvananthapuram &rarr; Kollam</td>
+                            <td class="px-3 py-4 text-center font-bold text-secondary">93.8%</td>
+                            <td class="px-3 py-4 text-right">1,420</td>
+                        </tr>
+                        <tr class="bg-white border-b hover:bg-gray-50">
+                            <th scope="row" class="px-3 py-4 font-medium text-gray-900">#4</th>
+                            <td class="px-3 py-4">Geetha S.</td>
+                            <td class="px-3 py-4 font-medium text-gray-700">Kozhikode &rarr; Kannur</td>
+                            <td class="px-3 py-4 text-center font-bold text-yellow-600">90.2%</td>
+                            <td class="px-3 py-4 text-right">1,180</td>
+                        </tr>
+                        <tr class="bg-white hover:bg-gray-50">
+                            <th scope="row" class="px-3 py-4 font-medium text-gray-900">#5</th>
+                            <td class="px-3 py-4">John V.</td>
+                            <td class="px-3 py-4 font-medium text-gray-700">Palakkad Jn &rarr; Coimbatore</td>
+                            <td class="px-3 py-4 text-center font-bold text-yellow-600">87.0%</td>
+                            <td class="px-3 py-4 text-right">890</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Rewards Section - Integrated -->
+            <h2 class="text-2xl font-semibold text-gray-800 mt-10 mb-6 border-b pb-3 flex items-center">
+                <i data-lucide="gift" class="w-6 h-6 text-secondary mr-2"></i>
+                Rewards & Recognition
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                 <div class="p-4 bg-secondary/10 rounded-lg border border-secondary/50 text-center">
+                    <i data-lucide="award" class="w-8 h-8 mx-auto text-secondary mb-2"></i>
+                    <p class="font-bold text-gray-800">Monthly Champion</p>
+                    <p class="text-sm text-gray-600">Top 3 Rank Holders</p>
+                </div>
+                 <div class="p-4 bg-primary/10 rounded-lg border border-primary/50 text-center">
+                    <i data-lucide="trending-up" class="w-8 h-8 mx-auto text-primary mb-2"></i>
+                    <p class="font-bold text-gray-800">Accuracy Star</p>
+                    <p class="text-sm text-gray-600">Above 95% Rate</p>
+                </div>
+                 <div class="p-4 bg-yellow-500/10 rounded-lg border border-yellow-500/50 text-center">
+                    <i data-lucide="bolt" class="w-8 h-8 mx-auto text-yellow-600 mb-2"></i>
+                    <p class="font-bold text-gray-800">Route Expert</p>
+                    <p class="text-sm text-gray-600">Top contributions on a single route</p>
+                </div>
+                <div class="p-4 bg-gray-200 rounded-lg border border-gray-400 text-center">
+                    <i data-lucide="message-square" class="w-8 h-8 mx-auto text-gray-600 mb-2"></i>
+                    <p class="font-bold text-gray-800">Feedback Specialist</p>
+                    <p class="text-sm text-gray-600">High Vetting Score</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer for context -->
+        <footer class="text-center text-xs text-gray-500 pt-4">
+            Data refreshed hourly. Accuracy is calculated based on validated train rush predictions vs. actual station occupancy data. Location focus is based on the majority of recent data contributions.
+        </footer>
+
+    </div>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
